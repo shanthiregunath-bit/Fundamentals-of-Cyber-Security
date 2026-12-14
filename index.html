@@ -1,681 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CyberLearn | Fundamentals of Cyber Security</title>
-
+<title>Fundamentals of Cyber Security | Learning Portal</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f7ff;
-    color: #202544;
-    line-height: 1.6;
-}
-
-header {
-    background: linear-gradient(120deg,#10142f,#253d91,#087f9c);
-    color: white;
-}
-
-nav {
-    max-width: 1150px;
-    margin: auto;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #35d6d0;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-}
-
-nav a:hover {
-    color: #35d6d0;
-}
-
-.hero {
-    text-align: center;
-    padding: 90px 20px;
-}
-
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: #35d6d0;
-}
-
-.hero p {
-    max-width: 750px;
-    margin: auto;
-    font-size: 18px;
-}
-
-.btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 13px 25px;
-    background: #35d6d0;
-    color: #10142f;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-}
-
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 30px 20px;
-}
-
-section {
-    padding: 45px 0;
-}
-
-.section-title {
-    text-align: center;
-    color: #30258b;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-.intro {
-    text-align: center;
-    max-width: 850px;
-    margin: auto;
-}
-
-.modules {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-}
-
-.module {
-    background: white;
-    padding: 22px;
-    border-radius: 16px;
-    border-top: 5px solid #7957e8;
-    box-shadow: 0 5px 20px #20204415;
-}
-
-.module h3 {
-    color: #30258b;
-    margin-bottom: 12px;
-}
-
-.module h4 {
-    color: #087f9c;
-    margin-top: 15px;
-}
-
-.module ul {
-    padding-left: 22px;
-}
-
-.module p {
-    margin: 10px 0;
-}
-
-.codebox {
-    background: #11172f;
-    color: #e6edff;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 12px;
-    overflow-x: auto;
-}
-
-pre {
-    white-space: pre;
-    font-size: 13px;
-}
-
-.copy {
-    background: #35d6d0;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-bottom: 10px;
-}
-
-.alt {
-    background: #e9eaff;
-    padding: 30px;
-    border-radius: 15px;
-}
-
-.tips {
-    background: linear-gradient(120deg,#20206b,#087eae);
-    color: white;
-    padding: 35px;
-    border-radius: 15px;
-}
-
-.tips h2 {
-    color: white;
-}
-
-.tips li {
-    margin: 12px 0;
-    list-style: none;
-}
-
-.resources {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 15px;
-}
-
-.resource {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.resource a {
-    color: #3157d5;
-    font-weight: bold;
-}
-
-footer {
-    background: #10142f;
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-
-@media(max-width:700px) {
-    .modules,
-    .resources {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    nav {
-        justify-content: center;
-    }
-}
+:root{--navy:#11183d;--blue:#3157d5;--cyan:#35d6d0;--purple:#7655df;--ink:#202544;--muted:#64708b;--bg:#f4f6ff;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#10142f,#253d91 58%,#087f9c);color:white}
+nav{max-width:1150px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:1.15rem;font-weight:800;color:var(--cyan);letter-spacing:.5px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:.94rem;font-weight:600}
+nav a:hover{color:var(--cyan)}
+.hero{max-width:1150px;margin:auto;padding:76px 24px 85px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:30px}
+.kicker{color:var(--cyan);text-transform:uppercase;letter-spacing:2px;font-size:.8rem;font-weight:800}
+h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.12;margin:12px 0 18px}
+.hero p{max-width:680px;color:#e1eaff;font-size:1.08rem}
+.hero-art{font-size:8rem;text-align:center;filter:drop-shadow(0 12px 22px #050a2c80)}
+.btn{display:inline-block;background:var(--cyan);color:#102044;text-decoration:none;border:0;border-radius:999px;padding:11px 19px;font-weight:800;cursor:pointer;margin-top:20px}
+main{max-width:1150px;margin:auto;padding:0 24px 60px}
+section{padding:55px 0;scroll-margin-top:20px}
+.section-title{text-align:center;color:#28266f;font-size:2rem;margin-bottom:10px}
+.section-intro{text-align:center;max-width:780px;margin:0 auto 28px;color:var(--muted)}
+.panel{background:white;border:1px solid #e5e9f8;border-radius:18px;padding:24px;box-shadow:0 8px 25px #1b2b5b0b}
+.syllabus-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.module{background:#fff;border:1px solid #e5e9f8;border-left:5px solid var(--purple);border-radius:14px;padding:19px}
+.module h3{color:#30258b;margin-bottom:8px;font-size:1.05rem}
+.module ul{padding-left:21px;color:#4c5672}
+.ppt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ppt-card{background:white;border:1px solid #e5e9f8;border-radius:15px;padding:20px;display:flex;gap:15px;align-items:flex-start}
+.ppt-icon{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#fff0ed;display:grid;place-items:center;font-size:1.5rem}
+.ppt-card h3{font-size:1rem;color:#28266f;margin-bottom:4px}
+.ppt-card p{font-size:.9rem;color:var(--muted)}
+.ppt-card a{display:inline-block;margin-top:10px;color:#3157d5;font-weight:800;text-decoration:none}
+.ppt-card a:hover{text-decoration:underline}
+.books{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.book{background:white;border:1px solid #e5e9f8;border-radius:15px;padding:20px}
+.book h3{color:#30258b;font-size:1.02rem;margin-bottom:5px}
+.book p{color:var(--muted);font-size:.92rem}
+.notice{margin-top:18px;background:#eef8ff;border-left:4px solid #20a4c3;padding:13px 16px;border-radius:8px;color:#35445f}
+footer{background:#10142f;color:#dce5ff;text-align:center;padding:30px 20px}
+footer strong{color:var(--cyan)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{font-size:5rem}.syllabus-grid,.ppt-grid,.books{grid-template-columns:1fr}nav{justify-content:center}.hero{text-align:center}}
+@media print{nav,.btn{display:none}body{background:white}.module,.ppt-card,.book{break-inside:avoid}}
 </style>
 </head>
-
 <body>
-
 <header id="home">
-
 <nav>
-    <div class="logo">🛡️ CYBERLEARN</div>
-
-    <div>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#modules">Modules</a>
-        <a href="#safety">Safety</a>
-        <a href="#resources">Resources</a>
-    </div>
+  <div class="brand">🛡️ CYBER LEARN</div>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#syllabus">Syllabus</a>
+    <a href="#notes">Module PPTs</a>
+    <a href="#books">Reference Books</a>
+  </div>
 </nav>
-
 <div class="hero">
-    <h1>Fundamentals of <span>Cyber Security</span></h1>
-
-    <p>
-        Learn how to protect computers, networks,
-        applications and personal information
-        from cyber threats.
-        Stay informed and stay protected!
-    </p>
-
-    <a href="#modules" class="btn">Explore Modules →</a>
+  <div>
+    <div class="kicker">Student Learning Portal</div>
+    <h1>Fundamentals of<br><span style="color:#35d6d0">Cyber Security</span></h1>
+    <p>A learning space for course syllabus, module-wise presentation notes, reference textbooks and practical study resources.</p>
+    <a class="btn" href="#syllabus">Explore Course ↓</a>
+  </div>
+  <div class="hero-art" aria-label="Cyber security shield">🛡️</div>
 </div>
-
 </header>
 
 <main>
-
-<!-- ABOUT SECTION -->
-
-<section id="about">
-
-<h2 class="section-title">
-    🔐 What is Cyber Security?
-</h2>
-
-<p class="intro">
-Cyber Security is the practice of protecting
-computers, servers, networks, applications
-and digital information from unauthorized
-access, attacks, damage and theft.
-
-It helps individuals and organizations
-use technology safely and securely.
-</p>
-
+<section id="syllabus">
+  <h2 class="section-title">📖 Course Syllabus</h2>
+  <p class="section-intro">Browse the topics module by module. Replace this sample outline with the exact syllabus prescribed by your college or university.</p>
+  <div class="syllabus-grid">
+    <article class="module"><h3>Module 1 – Introduction to Cyber Security</h3><ul><li>Meaning, scope and importance of cyber security</li><li>Information assets, threats, vulnerabilities and risks</li><li>Information security fundamentals</li><li>Cyber security challenges and best practices</li></ul></article>
+    <article class="module"><h3>Module 2 – Security Principles</h3><ul><li>Confidentiality, Integrity and Availability (CIA)</li><li>Authentication and authorization</li><li>Accountability and non-repudiation</li><li>Security policies and controls</li></ul></article>
+    <article class="module"><h3>Module 3 – Cyber Threats and Attacks</h3><ul><li>Malware, viruses, worms and ransomware</li><li>Phishing and social engineering</li><li>Password-related attacks</li><li>Denial-of-Service concepts and prevention</li></ul></article>
+    <article class="module"><h3>Module 4 – Network Security</h3><ul><li>Network security fundamentals</li><li>Firewalls and secure network design</li><li>Wireless and Wi-Fi security</li><li>HTTPS, VPNs and secure communication</li></ul></article>
+    <article class="module"><h3>Module 5 – Cryptography</h3><ul><li>Plaintext, ciphertext, encryption and decryption</li><li>Symmetric and asymmetric cryptography</li><li>Hash functions and message integrity</li><li>Digital signatures and certificates</li></ul></article>
+    <article class="module"><h3>Module 6 – Authentication and Access Control</h3><ul><li>Password security and password managers</li><li>Multi-factor and biometric authentication</li><li>Access control principles and models</li><li>Least privilege</li></ul></article>
+    <article class="module"><h3>Module 7 – Security Management</h3><ul><li>Risk management and security awareness</li><li>Security policies and ethical practices</li><li>Incident detection, response and reporting</li><li>Backup, recovery and business continuity</li></ul></article>
+  </div>
+  <div class="notice"><b>Note:</b> This is a general sample outline, not an official university syllabus. Use your institution's approved syllabus to confirm module names and topics.</div>
 </section>
 
-<!-- MODULE SECTION -->
-
-<section id="modules">
-
-<h2 class="section-title">
-    📚 Cyber Security Modules & Notes
-</h2>
-
-<div class="modules">
-
-<!-- MODULE 1 -->
-
-<div class="module">
-
-<h3>MODULE 01: Introduction to Cyber Security</h3>
-
-<h4>Notes</h4>
-
-<p>
-Cyber Security is the protection of computers,
-networks, software and data against digital attacks.
-</p>
-
-<ul>
-<li>Computer Security</li>
-<li>Information Security</li>
-<li>Network Security</li>
-<li>Cyber Threats</li>
-<li>Cyber Risks</li>
-</ul>
-
-<h4>Python Code</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>password = input("Enter sample password: ")
-
-if len(password) >= 12:
-    print("Length requirement met")
-else:
-    print("Use a longer password")
-
-# Demo only: do not enter a real password.
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 2 -->
-
-<div class="module">
-
-<h3>MODULE 02: CIA Triad</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li><b>Confidentiality:</b> Protects information from unauthorized access.</li>
-<li><b>Integrity:</b> Maintains accuracy of information.</li>
-<li><b>Availability:</b> Ensures information is accessible when needed.</li>
-</ul>
-
-<p>
-These three principles are the foundation
-of information security.
-</p>
-
-<h4>Python Code - Hashing</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>import hashlib
-
-text = "Cyber Security"
-
-result = hashlib.sha256(
-    text.encode()
-).hexdigest()
-
-print("SHA256:", result)
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 3 -->
-
-<div class="module">
-
-<h3>MODULE 03: Cyber Attacks</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li>Phishing</li>
-<li>Malware</li>
-<li>Ransomware</li>
-<li>Password Attacks</li>
-<li>Denial of Service</li>
-<li>Social Engineering</li>
-</ul>
-
-<p>
-Cyber attacks are attempts to steal data,
-damage systems or gain unauthorized access.
-</p>
-
-<h4>Python Code - Message Warning Demo</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>message = "Urgent verify your account"
-
-keywords = ["urgent", "verify",
-            "password", "prize"]
-
-for word in keywords:
-    if word in message.lower():
-        print("Warning:", word)
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 4 -->
-
-<div class="module">
-
-<h3>MODULE 04: Network Security</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li>Network Protection</li>
-<li>Firewall</li>
-<li>VPN</li>
-<li>HTTPS</li>
-<li>Wireless Security</li>
-<li>Network Monitoring</li>
-</ul>
-
-<p>
-Network security protects computer networks
-from unauthorized access and misuse.
-</p>
-
-<h4>Python Code - IP Validation</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>import ipaddress
-
-ip = "192.168.1.10"
-
-try:
-    result = ipaddress.ip_address(ip)
-    print("Valid IP:", result)
-
-except ValueError:
-    print("Invalid IP")
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 5 -->
-
-<div class="module">
-
-<h3>MODULE 05: Cryptography</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li>Encryption</li>
-<li>Decryption</li>
-<li>Symmetric Encryption</li>
-<li>Asymmetric Encryption</li>
-<li>Hashing</li>
-<li>Digital Signatures</li>
-</ul>
-
-<p>
-Cryptography protects information using
-mathematical techniques and keys.
-</p>
-
-<h4>Python Code - SHA256</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>import hashlib
-
-data = "My Cyber Security Project"
-
-hash_value = hashlib.sha256(
-    data.encode()
-).hexdigest()
-
-print(hash_value)
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 6 -->
-
-<div class="module">
-
-<h3>MODULE 06: Authentication & Access Control</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li>Password Security</li>
-<li>Authentication</li>
-<li>Authorization</li>
-<li>Multi-Factor Authentication</li>
-<li>Access Control</li>
-<li>Least Privilege</li>
-</ul>
-
-<p>
-Authentication verifies user identity.
-Authorization controls what the user can access.
-</p>
-
-<h4>Python Code - Password Checking</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>password = input("Enter test password: ")
-
-if len(password) >= 12:
-    print("Good password length")
-else:
-    print("Use at least 12 characters")
-
-# Classroom demonstration only.
-</code></pre>
-</div>
-
-</div>
-
-<!-- MODULE 7 -->
-
-<div class="module">
-
-<h3>MODULE 07: Safe Computing & Incident Response</h3>
-
-<h4>Notes</h4>
-
-<ul>
-<li>Software Updates</li>
-<li>Data Backup</li>
-<li>Incident Detection</li>
-<li>Incident Reporting</li>
-<li>Incident Recovery</li>
-<li>Security Awareness</li>
-</ul>
-
-<p>
-Incident response is the process of identifying,
-managing and recovering from security incidents.
-</p>
-
-<h4>Python Code - File Hash</h4>
-
-<div class="codebox">
-<button class="copy" onclick="copyCode(this)">Copy Code</button>
-
-<pre><code>import hashlib
-
-def file_hash(filename):
-
-    sha = hashlib.sha256()
-
-    with open(filename, "rb") as file:
-        for chunk in iter(
-            lambda: file.read(4096), b""
-        ):
-            sha.update(chunk)
-
-    return sha.hexdigest()
-
-# Use a file you own or may examine.
-# print(file_hash("sample.txt"))
-</code></pre>
-</div>
-
-</div>
-
-</div>
+<section id="notes">
+  <h2 class="section-title">📊 Module Notes – PowerPoint</h2>
+  <p class="section-intro">Upload your PowerPoint files to the <b>ppt</b> folder in your GitHub repository. Use the filenames shown below so the download links work.</p>
+  <div class="ppt-grid">
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 1 – Introduction to Cyber Security</h3><p>PowerPoint presentation notes</p><a href="ppt/module-1.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 2 – Security Principles</h3><p>PowerPoint presentation notes</p><a href="ppt/module-2.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 3 – Cyber Threats and Attacks</h3><p>PowerPoint presentation notes</p><a href="ppt/module-3.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 4 – Network Security</h3><p>PowerPoint presentation notes</p><a href="ppt/module-4.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 5 – Cryptography</h3><p>PowerPoint presentation notes</p><a href="ppt/module-5.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 6 – Authentication and Access Control</h3><p>PowerPoint presentation notes</p><a href="ppt/module-6.pptx" download>Download PPT ↓</a></div></article>
+    <article class="ppt-card"><div class="ppt-icon">📊</div><div><h3>Module 7 – Security Management</h3><p>PowerPoint presentation notes</p><a href="ppt/module-7.pptx" download>Download PPT ↓</a></div></article>
+  </div>
+  <div class="notice"><b>How to add PPTs:</b> In GitHub, create a folder named <code>ppt</code> and upload your files as <code>module-1.pptx</code>, <code>module-2.pptx</code>, through <code>module-7.pptx</code>. Until you upload those files, the download links will not have a file to open.</div>
 </section>
 
-<!-- SAFETY SECTION -->
-
-<section id="safety">
-
-<div class="tips">
-
-<h2 class="section-title">
-    🛡️ Cyber Safety Tips
-</h2>
-
-<ul>
-<li>✅ Use strong and unique passwords.</li>
-<li>✅ Enable two-factor authentication.</li>
-<li>✅ Never click suspicious links.</li>
-<li>✅ Keep software updated.</li>
-<li>✅ Avoid sharing personal information.</li>
-<li>✅ Use secure Wi-Fi networks.</li>
-<li>✅ Back up important data.</li>
-</ul>
-
-</div>
-
+<section id="books">
+  <h2 class="section-title">📚 Reference Textbooks</h2>
+  <p class="section-intro">Suggested books for further reading. Check your course requirements and the edition recommended by your instructor.</p>
+  <div class="books">
+    <article class="book"><h3>1. Computer Security: Principles and Practice</h3><p><b>Authors:</b> William Stallings and Lawrie Brown</p><p>Broad coverage of computer security concepts, threats, controls and applications.</p></article>
+    <article class="book"><h3>2. Security in Computing</h3><p><b>Authors:</b> Charles P. Pfleeger, Shari Lawrence Pfleeger and Jonathan Margulies</p><p>Introduces security principles, vulnerabilities, attacks and protective techniques.</p></article>
+    <article class="book"><h3>3. Principles of Information Security</h3><p><b>Authors:</b> Michael E. Whitman and Herbert J. Mattord</p><p>Explains information security management, risk, policy and controls.</p></article>
+    <article class="book"><h3>4. Information Systems Security</h3><p><b>Author:</b> Nina Godbole</p><p>Reference material on information security concepts, technologies and management.</p></article>
+  </div>
 </section>
-
-<!-- RESOURCES SECTION -->
-
-<section id="resources">
-
-<h2 class="section-title">
-    🔗 Learning Resources
-</h2>
-
-<div class="resources">
-
-<div class="resource">
-<h3>Microsoft Security 101</h3>
-<p>Learn security fundamentals.</p>
-<a href="https://microsoft.github.io/Security-101/">
-Visit Website
-</a>
-</div>
-
-<div class="resource">
-<h3>NIST</h3>
-<p>Explore cybersecurity frameworks.</p>
-<a href="https://www.nist.gov/cyberframework">
-Visit Website
-</a>
-</div>
-
-<div class="resource">
-<h3>OWASP</h3>
-<p>Learn web application security.</p>
-<a href="https://owasp.org/www-project-top-ten/">
-Visit Website
-</a>
-</div>
-
-</div>
-
-</section>
-
 </main>
 
 <footer>
-
-<h2>🛡️ CYBERLEARN</h2>
-
-<p>Fundamentals of Cyber Security</p>
-
-<p>Learn Today. Protect Tomorrow.</p>
-
-<p>© 2026 Cyber Security Educational Project</p>
-
+  <strong>🛡️ CYBER LEARN</strong>
+  <p>Fundamentals of Cyber Security</p>
+  <p>Learn responsibly • Practise ethically • Stay secure</p>
 </footer>
-
-<script>
-
-function copyCode(button) {
-
-    const code = button.parentElement
-        .querySelector("code").innerText;
-
-    navigator.clipboard.writeText(code)
-    .then(() => {
-        button.innerText = "Copied!";
-
-        setTimeout(() => {
-            button.innerText = "Copy Code";
-        }, 1500);
-    })
-    .catch(() => {
-        button.innerText = "Copy manually";
-    });
-
-}
-
-</script>
-
 </body>
 </html>
