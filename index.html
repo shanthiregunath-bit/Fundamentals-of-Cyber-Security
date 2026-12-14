@@ -1,21 +1,681 @@
-button {
-            padding: 12px 25px;
-            background: blue;
-            color: white;
-            border: none;
-            border-radius: 5px;
-        }
-    </style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberLearn | Fundamentals of Cyber Security</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7ff;
+    color: #202544;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(120deg,#10142f,#253d91,#087f9c);
+    color: white;
+}
+
+nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #35d6d0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #35d6d0;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #35d6d0;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #35d6d0;
+    color: #10142f;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+section {
+    padding: 45px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #30258b;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.module {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    border-top: 5px solid #7957e8;
+    box-shadow: 0 5px 20px #20204415;
+}
+
+.module h3 {
+    color: #30258b;
+    margin-bottom: 12px;
+}
+
+.module h4 {
+    color: #087f9c;
+    margin-top: 15px;
+}
+
+.module ul {
+    padding-left: 22px;
+}
+
+.module p {
+    margin: 10px 0;
+}
+
+.codebox {
+    background: #11172f;
+    color: #e6edff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+pre {
+    white-space: pre;
+    font-size: 13px;
+}
+
+.copy {
+    background: #35d6d0;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.alt {
+    background: #e9eaff;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.tips {
+    background: linear-gradient(120deg,#20206b,#087eae);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.tips h2 {
+    color: white;
+}
+
+.tips li {
+    margin: 12px 0;
+    list-style: none;
+}
+
+.resources {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.resource {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.resource a {
+    color: #3157d5;
+    font-weight: bold;
+}
+
+footer {
+    background: #10142f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width:700px) {
+    .modules,
+    .resources {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Welcome to My Website!</h1>
+<header id="home">
 
-    <p>This is my first website using GitHub.</p>
+<nav>
+    <div class="logo">🛡️ CYBERLEARN</div>
 
-    <button onclick="alert('Hello! Welcome!')">
-        Click Me
-    </button>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#modules">Modules</a>
+        <a href="#safety">Safety</a>
+        <a href="#resources">Resources</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Fundamentals of <span>Cyber Security</span></h1>
+
+    <p>
+        Learn how to protect computers, networks,
+        applications and personal information
+        from cyber threats.
+        Stay informed and stay protected!
+    </p>
+
+    <a href="#modules" class="btn">Explore Modules →</a>
+</div>
+
+</header>
+
+<main>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<h2 class="section-title">
+    🔐 What is Cyber Security?
+</h2>
+
+<p class="intro">
+Cyber Security is the practice of protecting
+computers, servers, networks, applications
+and digital information from unauthorized
+access, attacks, damage and theft.
+
+It helps individuals and organizations
+use technology safely and securely.
+</p>
+
+</section>
+
+<!-- MODULE SECTION -->
+
+<section id="modules">
+
+<h2 class="section-title">
+    📚 Cyber Security Modules & Notes
+</h2>
+
+<div class="modules">
+
+<!-- MODULE 1 -->
+
+<div class="module">
+
+<h3>MODULE 01: Introduction to Cyber Security</h3>
+
+<h4>Notes</h4>
+
+<p>
+Cyber Security is the protection of computers,
+networks, software and data against digital attacks.
+</p>
+
+<ul>
+<li>Computer Security</li>
+<li>Information Security</li>
+<li>Network Security</li>
+<li>Cyber Threats</li>
+<li>Cyber Risks</li>
+</ul>
+
+<h4>Python Code</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>password = input("Enter sample password: ")
+
+if len(password) >= 12:
+    print("Length requirement met")
+else:
+    print("Use a longer password")
+
+# Demo only: do not enter a real password.
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 2 -->
+
+<div class="module">
+
+<h3>MODULE 02: CIA Triad</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li><b>Confidentiality:</b> Protects information from unauthorized access.</li>
+<li><b>Integrity:</b> Maintains accuracy of information.</li>
+<li><b>Availability:</b> Ensures information is accessible when needed.</li>
+</ul>
+
+<p>
+These three principles are the foundation
+of information security.
+</p>
+
+<h4>Python Code - Hashing</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>import hashlib
+
+text = "Cyber Security"
+
+result = hashlib.sha256(
+    text.encode()
+).hexdigest()
+
+print("SHA256:", result)
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 3 -->
+
+<div class="module">
+
+<h3>MODULE 03: Cyber Attacks</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li>Phishing</li>
+<li>Malware</li>
+<li>Ransomware</li>
+<li>Password Attacks</li>
+<li>Denial of Service</li>
+<li>Social Engineering</li>
+</ul>
+
+<p>
+Cyber attacks are attempts to steal data,
+damage systems or gain unauthorized access.
+</p>
+
+<h4>Python Code - Message Warning Demo</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>message = "Urgent verify your account"
+
+keywords = ["urgent", "verify",
+            "password", "prize"]
+
+for word in keywords:
+    if word in message.lower():
+        print("Warning:", word)
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 4 -->
+
+<div class="module">
+
+<h3>MODULE 04: Network Security</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li>Network Protection</li>
+<li>Firewall</li>
+<li>VPN</li>
+<li>HTTPS</li>
+<li>Wireless Security</li>
+<li>Network Monitoring</li>
+</ul>
+
+<p>
+Network security protects computer networks
+from unauthorized access and misuse.
+</p>
+
+<h4>Python Code - IP Validation</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>import ipaddress
+
+ip = "192.168.1.10"
+
+try:
+    result = ipaddress.ip_address(ip)
+    print("Valid IP:", result)
+
+except ValueError:
+    print("Invalid IP")
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 5 -->
+
+<div class="module">
+
+<h3>MODULE 05: Cryptography</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li>Encryption</li>
+<li>Decryption</li>
+<li>Symmetric Encryption</li>
+<li>Asymmetric Encryption</li>
+<li>Hashing</li>
+<li>Digital Signatures</li>
+</ul>
+
+<p>
+Cryptography protects information using
+mathematical techniques and keys.
+</p>
+
+<h4>Python Code - SHA256</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>import hashlib
+
+data = "My Cyber Security Project"
+
+hash_value = hashlib.sha256(
+    data.encode()
+).hexdigest()
+
+print(hash_value)
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 6 -->
+
+<div class="module">
+
+<h3>MODULE 06: Authentication & Access Control</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li>Password Security</li>
+<li>Authentication</li>
+<li>Authorization</li>
+<li>Multi-Factor Authentication</li>
+<li>Access Control</li>
+<li>Least Privilege</li>
+</ul>
+
+<p>
+Authentication verifies user identity.
+Authorization controls what the user can access.
+</p>
+
+<h4>Python Code - Password Checking</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>password = input("Enter test password: ")
+
+if len(password) >= 12:
+    print("Good password length")
+else:
+    print("Use at least 12 characters")
+
+# Classroom demonstration only.
+</code></pre>
+</div>
+
+</div>
+
+<!-- MODULE 7 -->
+
+<div class="module">
+
+<h3>MODULE 07: Safe Computing & Incident Response</h3>
+
+<h4>Notes</h4>
+
+<ul>
+<li>Software Updates</li>
+<li>Data Backup</li>
+<li>Incident Detection</li>
+<li>Incident Reporting</li>
+<li>Incident Recovery</li>
+<li>Security Awareness</li>
+</ul>
+
+<p>
+Incident response is the process of identifying,
+managing and recovering from security incidents.
+</p>
+
+<h4>Python Code - File Hash</h4>
+
+<div class="codebox">
+<button class="copy" onclick="copyCode(this)">Copy Code</button>
+
+<pre><code>import hashlib
+
+def file_hash(filename):
+
+    sha = hashlib.sha256()
+
+    with open(filename, "rb") as file:
+        for chunk in iter(
+            lambda: file.read(4096), b""
+        ):
+            sha.update(chunk)
+
+    return sha.hexdigest()
+
+# Use a file you own or may examine.
+# print(file_hash("sample.txt"))
+</code></pre>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SAFETY SECTION -->
+
+<section id="safety">
+
+<div class="tips">
+
+<h2 class="section-title">
+    🛡️ Cyber Safety Tips
+</h2>
+
+<ul>
+<li>✅ Use strong and unique passwords.</li>
+<li>✅ Enable two-factor authentication.</li>
+<li>✅ Never click suspicious links.</li>
+<li>✅ Keep software updated.</li>
+<li>✅ Avoid sharing personal information.</li>
+<li>✅ Use secure Wi-Fi networks.</li>
+<li>✅ Back up important data.</li>
+</ul>
+
+</div>
+
+</section>
+
+<!-- RESOURCES SECTION -->
+
+<section id="resources">
+
+<h2 class="section-title">
+    🔗 Learning Resources
+</h2>
+
+<div class="resources">
+
+<div class="resource">
+<h3>Microsoft Security 101</h3>
+<p>Learn security fundamentals.</p>
+<a href="https://microsoft.github.io/Security-101/">
+Visit Website
+</a>
+</div>
+
+<div class="resource">
+<h3>NIST</h3>
+<p>Explore cybersecurity frameworks.</p>
+<a href="https://www.nist.gov/cyberframework">
+Visit Website
+</a>
+</div>
+
+<div class="resource">
+<h3>OWASP</h3>
+<p>Learn web application security.</p>
+<a href="https://owasp.org/www-project-top-ten/">
+Visit Website
+</a>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h2>🛡️ CYBERLEARN</h2>
+
+<p>Fundamentals of Cyber Security</p>
+
+<p>Learn Today. Protect Tomorrow.</p>
+
+<p>© 2026 Cyber Security Educational Project</p>
+
+</footer>
+
+<script>
+
+function copyCode(button) {
+
+    const code = button.parentElement
+        .querySelector("code").innerText;
+
+    navigator.clipboard.writeText(code)
+    .then(() => {
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy Code";
+        }, 1500);
+    })
+    .catch(() => {
+        button.innerText = "Copy manually";
+    });
+
+}
+
+</script>
 
 </body>
 </html>
